@@ -1,5 +1,7 @@
 # 怎样从所有正负号组合的乘积中算出一个系数
 
+> **形式化验证进行中。** 下文和原版论文保留了当时的手写推导。一般公式尚待内核验证，暂不能认定原题已解决。请以[逐项验证清单](CLAIMS.md)为准。
+
 [六页英文证明](proof.pdf) · [原题](https://mathoverflow.net/questions/413703/a-generalization-of-the-difference-of-squares-identity) · [计算程序](coefficients.py) · [独立验算](verify.py) · [English](README.md)
 
 2022 年，PalmTopTigerMO 在 MathOverflow 提出了一个平方差公式的推广。两个变量时，$(x_2+x_1)(x_2-x_1)=x_2^2-x_1^2$。变量变多后，固定最后一个变量的正号，让其余变量的正负号取遍所有组合，再把得到的式子乘起来。第 $n$ 个多项式有 $2^{n-1}$ 个一次因子。

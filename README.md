@@ -1,5 +1,7 @@
 # Coefficients of products of signed sums
 
+> **Formal verification in progress.** The original PDF and descriptions below are informal arguments. The general formulas are still awaiting kernel verification. See the [claim-by-claim ledger](CLAIMS.md). The numerical tests alone do not resolve the problem.
+
 [Six-page proof (PDF)](proof.pdf) · [中文说明](README.zh-CN.md) · [Typesetting source](proof.typ) · [Exact calculator](coefficients.py) · [Independent checks](verify.py)
 
 How do we extract one coefficient from a product containing every choice of signs? This note gives a proof of the terminating ${}_7F_6(1)$ formula conjectured by [PalmTopTigerMO on MathOverflow](https://mathoverflow.net/questions/413703/a-generalization-of-the-difference-of-squares-identity), a five-variable convolution and a formula for any number of variables.
