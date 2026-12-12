@@ -1,0 +1,380 @@
+Signed.original_eq (n : ℕ) : Signed.original n = Signed.Q (n + 2)
+'Signed.original_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.count_factors (n : ℕ) : Fintype.card (Fin n → Bool) = 2 ^ n
+'Signed.count_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.count_reversed {n : ℕ} (j : Fin (n + 1)) : {ε | ε j = false}.card = 2 ^ n
+'Signed.count_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.form_perm {A : Type} [CommRing A] {n : ℕ} (x : Fin (n + 3) → A) (e : Equiv.Perm (Fin (n + 3))) :
+  Signed.form (x ∘ ⇑e) = Signed.form x
+'Signed.form_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_perm {n : ℕ} (e : Equiv.Perm (Fin (n + 3))) : (MvPolynomial.rename ⇑e) (Signed.Q (n + 2)) = Signed.Q (n + 2)
+'Signed.Q_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_flip {n : ℕ} (j : Fin (n + 3)) :
+  (MvPolynomial.aeval (Signed.flipVar MvPolynomial.X j)) (Signed.Q (n + 2)) = Signed.Q (n + 2)
+'Signed.Q_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_coeff_odd {n : ℕ} (d : Fin (n + 3) →₀ ℕ) (j : Fin (n + 3)) (hj : Odd (d j)) :
+  MvPolynomial.coeff d (Signed.Q (n + 2)) = 0
+'Signed.Q_coeff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_homogeneous (n : ℕ) : MvPolynomial.IsHomogeneous (Signed.Q n) (2 ^ n)
+'Signed.Q_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.original_support {n : ℕ} (d : Fin (n + 3) →₀ ℕ) :
+  MvPolynomial.coeff d (Signed.original n) ≠ 0 ↔ d.degree = 2 ^ (n + 2) ∧ ∀ (i : Fin (n + 3)), Even (d i)
+'Signed.original_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.answer_wrong_degree {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a ≠ 2 ^ (n + 1)) : Signed.answer a = 0
+'Signed.answer_wrong_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_two : Signed.Q 1 = MvPolynomial.X 0 ^ 2 - MvPolynomial.X 1 ^ 2
+'Signed.Q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_three : Signed.Q 2 = (MvPolynomial.expand 2) Signed.Hthree
+'Signed.Q_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_four : Signed.Q 3 = (MvPolynomial.expand 2) (Signed.H ^ 2 - 64 * Signed.P)
+'Signed.Q_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_four_pairing :
+  Signed.Q 3 =
+    ∏ s,
+      ∏ t,
+        ((MvPolynomial.X 0 + if s = true then MvPolynomial.X 1 else -MvPolynomial.X 1) ^ 2 -
+          (MvPolynomial.X 2 + if t = true then MvPolynomial.X 3 else -MvPolynomial.X 3) ^ 2)
+'Signed.Q_four_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.H_difference :
+  Signed.H =
+    (MvPolynomial.X 0 + MvPolynomial.X 1 - MvPolynomial.X 2 - MvPolynomial.X 3) ^ 2 -
+        4 * MvPolynomial.X 0 * MvPolynomial.X 1 -
+      4 * MvPolynomial.X 2 * MvPolynomial.X 3
+'Signed.H_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.specialize_zero (n : ℕ) :
+  Polynomial.eval 0 ((MvPolynomial.finSuccEquiv ℚ (n + 2)) (Signed.Q (n + 2))) = Signed.Q (n + 1) ^ 2
+'Signed.specialize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.drop_many {n : ℕ} (k m : ℕ) (d : Fin (n + 2) →₀ ℕ) :
+  MvPolynomial.coeff (Signed.pad d k) (Signed.Q (n + k + 1) ^ m) = MvPolynomial.coeff d (Signed.Q (n + 1) ^ (2 ^ k * m))
+'Signed.drop_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.compress_power {r k : ℕ} (hr : 0 < r) (m : ℕ) (μ : Fin (r + k + 2) → ℕ)
+  (hs : (Signed.idx μ).support.card ≤ r + 2) :
+  ∃ ν e,
+    (Signed.idx fun i => μ (e i)) = Signed.pad (Signed.idx ν) k ∧
+      ∑ i, ν i = ∑ i, μ i ∧
+        (Signed.idx ν).support.card = (Signed.idx μ).support.card ∧
+          MvPolynomial.coeff (2 • Signed.idx μ) (Signed.Q (r + k + 1) ^ m) =
+            MvPolynomial.coeff (2 • Signed.idx ν) (Signed.Q (r + 1) ^ (2 ^ k * m))
+'Signed.compress_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.stepTwo_rise (t k : ℕ) : Signed.stepTwo (2 * t) k = (-2) ^ k * Signed.rise (Signed.b t) k
+'Signed.stepTwo_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Ct_factorial (t : ℕ) (μ : Fin 4 → ℕ) (h : ∑ i, μ i = 2 * t) : Signed.Ct t μ = Signed.factorialForm (2 * t) μ
+'Signed.Ct_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_two_entries (s : ℕ) (μ : Fin 2 → ℕ) (h : ∑ i, μ i = 2 * s) :
+  MvPolynomial.coeff (2 • Finsupp.equivFunOnFinite.symm (Fin.snoc μ 0)) (Signed.Q 2 ^ s) =
+    Signed.factorialForm (2 * s) μ
+'Signed.coeff_Q_two_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_three (s : ℕ) (μ : Fin 3 → ℕ) (h : ∑ i, μ i = 2 * s) :
+  MvPolynomial.coeff (2 • Finsupp.equivFunOnFinite.symm μ) (Signed.Q 2 ^ s) = Signed.Ct s (Signed.pad3 μ)
+'Signed.coeff_Q_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_support_le_three {n : ℕ} (hn : 1 ≤ n) (μ : Fin (n + 2) → ℕ) (h : ∑ i, μ i = 2 ^ n)
+  (hs : (Signed.idx μ).support.card ≤ 3) :
+  MvPolynomial.coeff (2 • Signed.idx μ) (Signed.Q (n + 1)) = Signed.factorialForm (2 ^ n) μ
+'Signed.coeff_support_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_four_min (m : ℕ) (μ : Fin 4 → ℕ) (h : ∑ i, μ i = 4 * m) (L : ℕ) (hle : ∀ (i : Fin 4), L ≤ μ i)
+  (heq : ∃ i, μ i = L) :
+  MvPolynomial.coeff (2 • Finsupp.equivFunOnFinite.symm μ) (Signed.Q 3 ^ m) =
+    Signed.factorialForm (4 * m) μ * ∑ r ∈ Finset.range (L + 1), Signed.hypTerm m μ r
+'Signed.coeff_Q_four_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_support_four_min {n : ℕ} (μ : Fin (n + 2) → ℕ) (h : ∑ i, μ i = 2 ^ n)
+  (hs : (Signed.idx μ).support.card = 4) (L : ℕ) (hle : ∀ (i : Fin (n + 2)), μ i ≠ 0 → L ≤ μ i)
+  (heq : ∃ i, μ i ≠ 0 ∧ μ i = L) :
+  MvPolynomial.coeff (2 • Signed.idx μ) (Signed.Q (n + 1)) =
+    Signed.factorialForm (2 ^ n) μ * ∑ r ∈ Finset.range (L + 1), Signed.sparseHyp (2 ^ (n - 2)) μ r
+'Signed.coeff_support_four_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.hyp_den_ne (m : ℕ) (μ : Fin 4 → ℕ) (r : ℕ) :
+  let a := -2 * ↑m - 1 / 2;
+  ↑r.factorial * Signed.rise (a / 2) r * Signed.rise (1 + a + ↑m) r ≠ 0 ∧
+    ∀ (i : Fin 4), Signed.rise (1 + a + ↑(μ i)) r ≠ 0
+'Signed.hyp_den_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.hyp_terminates (m : ℕ) (μ : Fin 4 → ℕ) (r : ℕ) (h : m < r ∨ ∃ i, μ i < r) : Signed.hypTerm m μ r = 0
+'Signed.hyp_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.basis_identity (t : ℕ) :
+  ∑ μ ∈ Signed.basisIndices t, (MvPolynomial.monomial μ) (Signed.Ct t ⇑μ) =
+    ∑ j ∈ Finset.range (t / 2 + 1), MvPolynomial.C (Signed.c t j) * Signed.P ^ j * Signed.H ^ (t - 2 * j)
+'Signed.basis_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_B_all (t : ℕ) (μ : Fin 4 →₀ ℕ) :
+  MvPolynomial.coeff μ (Signed.B t) = if μ.degree = 2 * t then Signed.Ct t ⇑μ else 0
+'Signed.coeff_B_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_H_pow (t : ℕ) (μ : Fin 4 → ℕ) (hμ : ∑ i, μ i = 2 * t) (hz : μ 3 = 0) :
+  MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm μ) (Signed.H ^ t) = Signed.Ct t μ
+'Signed.coeff_H_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.rodrigues (d : ℕ) :
+  Signed.legendre d =
+    Polynomial.C (↑d.factorial / ↑(2 * d).factorial) * (⇑Polynomial.derivative)^[d] ((Polynomial.X ^ 2 - 1) ^ d)
+'Signed.rodrigues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_monic (d : ℕ) : (Signed.legendre d).Monic
+'Signed.legendre_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_degree (d : ℕ) : (Signed.legendre d).natDegree = d
+'Signed.legendre_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_second (d : ℕ) (hd : 1 ≤ d) : (Signed.legendre d).coeff (d - 2) = -(↑d * (↑d - 1)) / (2 * (2 * ↑d - 1))
+'Signed.legendre_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_parity (d k : ℕ) (hk : k % 2 ≠ d % 2) : (Signed.legendre d).coeff k = 0
+'Signed.legendre_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.B_legendre (d : ℕ) :
+  Signed.B d =
+    ∑ j ∈ Finset.range (d / 2 + 1),
+      MvPolynomial.C (Signed.c d j / 64 ^ j) * (64 * Signed.P) ^ j * Signed.H ^ (d - 2 * j)
+'Signed.B_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_expansion (m : ℕ) :
+  (Polynomial.X ^ 2 - 1) ^ m = ∑ r ∈ Finset.range (m + 1), Polynomial.C (Signed.u m r) * Signed.legendre (2 * (m - r))
+'Signed.legendre_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.integralQ_of_derivative {p q : Polynomial ℚ} (h : Polynomial.derivative q = p) :
+  Signed.integralQ p = Polynomial.eval 1 q - Polynomial.eval (-1) q
+'Signed.integralQ_of_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.integralQ_parts (p q : Polynomial ℚ) :
+  Signed.integralQ (Polynomial.derivative p * q) =
+    Polynomial.eval 1 p * Polynomial.eval 1 q - Polynomial.eval (-1) p * Polynomial.eval (-1) q -
+      Signed.integralQ (p * Polynomial.derivative q)
+'Signed.integralQ_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.legendre_orthogonal (d : ℕ) (q : Polynomial ℚ) (h : q.natDegree < d) :
+  Signed.integralQ (Signed.legendre d * q) = 0
+'Signed.legendre_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.parts_ladder (s : ℕ) (p q : Polynomial ℚ) :
+  Signed.integralQ (q * ((Polynomial.X ^ 2 - 1) * Polynomial.derivative p - Polynomial.C ↑s * Polynomial.X * p)) =
+    -Signed.integralQ
+        (p * ((Polynomial.X ^ 2 - 1) * Polynomial.derivative q + Polynomial.C (↑s + 2) * Polynomial.X * q))
+'Signed.parts_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.ladder_legendre (s d : ℕ) (hd : 0 < d) :
+  Signed.ladderOp s (Signed.legendre d) =
+    Polynomial.C (↑d - ↑s) * Signed.legendre (d + 1) -
+      Polynomial.C (↑d ^ 2 * (↑d + ↑s + 1) / ((2 * ↑d - 1) * (2 * ↑d + 1))) * Signed.legendre (d - 1)
+'Signed.ladder_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.ladder_zero (s : ℕ) : Signed.ladderOp s (Signed.legendre 0) = -Polynomial.C ↑s * Signed.legendre 1
+'Signed.ladder_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.ladder_annihilates (m : ℕ) : Signed.ladderOp (2 * m) ((Polynomial.X ^ 2 - 1) ^ m) = 0
+'Signed.ladder_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.u_ne_zero {m r : ℕ} (hr : r ≤ m) : Signed.u m r ≠ 0
+'Signed.u_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.u_ratio {m r : ℕ} (h : r < m) :
+  let t := ↑(2 * (m - (r + 1)));
+  Signed.u m (r + 1) / Signed.u m r = -(t + 2) ^ 2 * (t + 2 * ↑m + 3) / (2 * (↑r + 1) * (2 * t + 3) * (2 * t + 5))
+'Signed.u_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.expansion (m : ℕ) :
+  (Signed.H ^ 2 - 64 * Signed.P) ^ m =
+    ∑ r ∈ Finset.range (m + 1), MvPolynomial.C (64 ^ r * Signed.u m r) * Signed.P ^ r * Signed.B (2 * (m - r))
+'Signed.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Ct_step (t : ℕ) (μ : Fin 4 → ℕ) :
+  Signed.Ct t μ =
+    (Signed.Ct (t + 2) fun i => μ i + 1) * ((2 * ↑t + 1) * (2 * ↑t + 3) / (64 * (↑t + 1) * (↑t + 2))) *
+      ∏ i, (↑(μ i) + 1) / (Signed.b t + ↑(μ i) - 1)
+'Signed.Ct_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.hyper_term {m r : ℕ} (μ : Fin 4 → ℕ) (hr : r ≤ m) (hμ : ∀ (i : Fin 4), r ≤ μ i) :
+  (64 ^ r * Signed.u m r * Signed.Ct (2 * (m - r)) fun i => μ i - r) = Signed.Ct (2 * m) μ * Signed.hypTerm m μ r
+'Signed.hyper_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.hyper_sum (m : ℕ) (μ : Fin 4 → ℕ) :
+  (∑ r ∈ Finset.range (m + 1),
+      if ∀ (i : Fin 4), r ≤ μ i then 64 ^ r * Signed.u m r * Signed.Ct (2 * (m - r)) fun i => μ i - r else 0) =
+    Signed.Ct (2 * m) μ * ∑ r ∈ Finset.range (m + 1), if ∀ (i : Fin 4), r ≤ μ i then Signed.hypTerm m μ r else 0
+'Signed.hyper_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Q_five_split (m : ℕ) : Signed.Q 4 ^ m = (Signed.sub4 1) (Signed.Q 3 ^ m) * (Signed.sub4 (-1)) (Signed.Q 3 ^ m)
+'Signed.Q_five_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.K_coeff (u v r t : ℕ) (hs : r + t = u + v) :
+  MvPolynomial.coeff (2 • Finsupp.cons u (Finsupp.cons v 0)) (Signed.pmKernel r t) = Signed.K v r t
+'Signed.K_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.K_swap (u v r t : ℕ) (hs : r + t = u + v) : Signed.K u r t = Signed.K v r t
+'Signed.K_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_five (m u v : ℕ) (α : Signed.Triple) (hs : u + v + Finsupp.degree α = 8 * m) :
+  MvPolynomial.coeff (2 • Finsupp.cons u (Finsupp.cons v α)) (Signed.Q 4 ^ m) =
+    ∑ p ∈ Signed.validSplits m α,
+      Signed.Dm m (4 * m - Finsupp.degree p.1) p.1 * Signed.Dm m (4 * m - Finsupp.degree p.2) p.2 *
+        Signed.K v (4 * m - Finsupp.degree p.1) (4 * m - Finsupp.degree p.2)
+'Signed.coeff_Q_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Dm_eq_fourValue (m : ℕ) (μ : Signed.Triple) (hμ : Finsupp.degree μ ≤ 4 * m) :
+  Signed.Dm m (4 * m - Finsupp.degree μ) μ = Signed.fourValue m μ
+'Signed.Dm_eq_fourValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_five_value (m : ℕ) (w : Fin 5 → ℕ) (hw : ∑ i, w i = 8 * m) :
+  MvPolynomial.coeff (2 • Signed.idx w) (Signed.Q 4 ^ m) = Signed.fiveValue m w
+'Signed.coeff_Q_five_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.fiveValue_perm (m : ℕ) (w : Fin 5 → ℕ) (hw : ∑ i, w i = 8 * m) (e : Equiv.Perm (Fin 5)) :
+  Signed.fiveValue m (w ∘ ⇑e) = MvPolynomial.coeff (2 • Signed.idx w) (Signed.Q 4 ^ m)
+'Signed.fiveValue_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.tenPairs_card : Signed.tenPairs.card = 10
+'Signed.tenPairs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.pairOrder_first (p : Fin 5 × Fin 5) (hp : p ∈ Signed.tenPairs) :
+  (Signed.pairOrder p) 0 = p.1 ∧ (Signed.pairOrder p) 1 = p.2
+'Signed.pairOrder_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_five_average (m : ℕ) (w : Fin 5 → ℕ) (hw : ∑ i, w i = 8 * m) :
+  MvPolynomial.coeff (2 • Signed.idx w) (Signed.Q 4 ^ m) = Signed.fiveAverage m w
+'Signed.coeff_Q_five_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.fiveAverage_perm (m : ℕ) (w : Fin 5 → ℕ) (hw : ∑ i, w i = 8 * m) (e : Equiv.Perm (Fin 5)) :
+  Signed.fiveAverage m (w ∘ ⇑e) = Signed.fiveAverage m w
+'Signed.fiveAverage_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_support_five (k : ℕ) (μ : Fin (3 + k + 2) → ℕ) (hs : (Signed.idx μ).support.card ≤ 5)
+  (hw : ∑ i, μ i = 2 ^ (3 + k)) :
+  ∃ ν e,
+    (Signed.idx fun i => μ (e i)) = Signed.pad (Signed.idx ν) k ∧
+      ∑ i, ν i = 8 * 2 ^ k ∧
+        (Signed.idx ν).support.card = (Signed.idx μ).support.card ∧
+          MvPolynomial.coeff (2 • Signed.idx μ) (Signed.Q (3 + k + 1)) = Signed.fiveAverage (2 ^ k) ν
+'Signed.coeff_Q_support_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.mem_families {κ : Type} [Fintype κ] {α : κ → ℕ} {m : Signed.Blocks α → ℕ} :
+  m ∈ Signed.families α ↔ ∀ (j : κ), ∑ i, m i * ↑i j = α j
+'Signed.mem_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.specialize_one {n : ℕ} (p : Signed.Poly (n + 1)) (d : Fin n →₀ ℕ) (i : ℕ)
+  (hp : MvPolynomial.IsHomogeneous p (i + d.degree)) :
+  MvPolynomial.coeff d (Polynomial.eval 1 ((MvPolynomial.finSuccEquiv ℚ n) p)) = MvPolynomial.coeff (Finsupp.cons i d) p
+'Signed.specialize_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.moment {n : ℕ} (d : Fin n →₀ ℕ) (k : ℕ) (hk : d.degree = k) :
+  ∑ ε, MvPolynomial.coeff d ((-Signed.lin ε) ^ k) =
+    if ∀ (i : Fin n), Even (d i) then 2 ^ n * Signed.W fun i => d i / 2 else 0
+'Signed.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.formal_log_coeff {n : ℕ} (β : Fin (n + 1) → ℕ) (hb : 0 < Signed.weight β) :
+  MvPolynomial.coeff (Signed.twice β) (Signed.logTaylor (Signed.G (n + 1)) (2 * Signed.weight β)) = Signed.L (2 ^ n) β
+'Signed.formal_log_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.log_stable {n : ℕ} (d : Fin n →₀ ℕ) {M : ℕ} (h : d.degree ≤ M) :
+  MvPolynomial.coeff d (Signed.logTaylor (Signed.G n) M) = MvPolynomial.coeff d (Signed.logTaylor (Signed.G n) d.degree)
+'Signed.log_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.log_odd {n : ℕ} (d : Fin (n + 1) →₀ ℕ) (i : Fin (n + 1)) (ho : Odd (d i)) :
+  MvPolynomial.coeff d (Signed.logTaylor (Signed.G (n + 1)) d.degree) = 0
+'Signed.log_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Z_coeff {σ : Type} [Fintype σ] (N : ℕ) (α : σ → ℕ) :
+  MvPolynomial.coeff (Signed.twice α) (Signed.Z N α) = ∑ m ∈ Signed.families α, Signed.U N Subtype.val m
+'Signed.Z_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.original_coeff {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) (e : Equiv.Perm (Fin (n + 3))) :
+  MvPolynomial.coeff (Signed.twice a) (Signed.original n) =
+    ∑ m ∈ Signed.families (Signed.rest a e), Signed.U (2 ^ (n + 1)) Subtype.val m
+'Signed.original_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.pivot_independent {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1))
+  (e f : Equiv.Perm (Fin (n + 3))) :
+  ∑ m ∈ Signed.families (Signed.rest a e), Signed.U (2 ^ (n + 1)) Subtype.val m =
+    ∑ m ∈ Signed.families (Signed.rest a f), Signed.U (2 ^ (n + 1)) Subtype.val m
+'Signed.pivot_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.pivot_average {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) :
+  (∑ j, ∑ m ∈ Signed.families (Signed.rest a (Equiv.swap 0 j)), Signed.U (2 ^ (n + 1)) Subtype.val m) / (↑n + 3) =
+    Signed.answer a
+'Signed.pivot_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.g_zero {n : ℕ} : Signed.g 0 = 1
+'Signed.g_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.recurrence {n : ℕ} (α : Fin (n + 1) → ℕ) :
+  ↑(Signed.weight α) * Signed.g α = -↑(2 ^ n) * ∑ i, Signed.W ↑i * Signed.g (α - ↑i)
+'Signed.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.recurrence_divides {n : ℕ} (α : Fin (n + 1) → ℕ) :
+  ∃ k, -↑(2 ^ n) * ∑ i, Signed.W ↑i * Signed.g (α - ↑i) = ↑(Signed.weight α) * ↑k
+'Signed.recurrence_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.answer_integral {n : ℕ} (a : Fin (n + 3) → ℕ) : ∃ k, Signed.answer a = ↑k
+'Signed.answer_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.bitsum_fact (k : ℕ) : ↑(padicValNat 2 k.factorial) = ↑k - Signed.bitsum k
+'Signed.bitsum_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.L_valuation {κ : Type} [Fintype κ] {a : ℕ} {β : κ → ℕ} (hb : 0 < Signed.weight β) (h : Signed.weight β ≤ 2 ^ a) :
+  padicValRat 2 (Signed.L (2 ^ a) β) = Signed.V (2 ^ a) β
+'Signed.L_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.family_one_unique {κ : Type} [Fintype κ] {α : κ → ℕ} (hα : 0 < Signed.weight α) :
+  ∃! m, m ∈ Signed.families α ∧ Signed.weight m = 1
+'Signed.family_one_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.family_term_bound {κ : Type} [Fintype κ] {a : ℕ} {α : κ → ℕ} (hα : 0 < Signed.weight α)
+  (h : Signed.weight α ≤ 2 ^ a) {m : Signed.Blocks α → ℕ} (hm : m ∈ Signed.families α) :
+  Signed.U (2 ^ a) Subtype.val m ≠ 0 ∧
+    Signed.V (2 ^ a) α + ↑(Signed.weight m) - 1 ≤ padicValRat 2 (Signed.U (2 ^ a) Subtype.val m) ∧
+      (Signed.weight m = 1 → padicValRat 2 (Signed.U (2 ^ a) Subtype.val m) = Signed.V (2 ^ a) α)
+'Signed.family_term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.family_term_odd_den {κ : Type} [Fintype κ] {a : ℕ} {α : κ → ℕ} (h : Signed.weight α ≤ 2 ^ a)
+  {m : Signed.Blocks α → ℕ} (hm : m ∈ Signed.families α) :
+  Odd (Signed.U (2 ^ a) Subtype.val m / 2 ^ (Signed.V (2 ^ a) α).toNat).den
+'Signed.family_term_odd_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.answer_valuation {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) :
+  Signed.answer a ≠ 0 ∧ padicValRat 2 (Signed.answer a) = Signed.digitWeight a - 1
+'Signed.answer_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.original_valuation {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) :
+  padicValRat 2 (MvPolynomial.coeff (Signed.twice a) (Signed.original n)) = ∑ i, Signed.bitsum (a i) - 1
+'Signed.original_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.answer_precision {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) (e : Equiv.Perm (Fin (n + 3)))
+  (p : ℕ) :
+  Signed.BinaryPrecision (Signed.digitWeight a - 1) p (Signed.answer a)
+    (∑ m ∈ {m ∈ Signed.families (Signed.rest a e) | Signed.weight m ≤ p}, Signed.U (2 ^ (n + 1)) Subtype.val m)
+'Signed.answer_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.answer_pure {n : ℕ} (j : ℕ) (h : j = 2 ^ (n + 1)) :
+  MvPolynomial.coeff (Finsupp.cons (2 * j) (Signed.twice 0)) (Signed.Q (n + 2)) = 1
+'Signed.answer_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.interior_parts :
+  (Signed.Ct 2 fun x => 1) = 8 / 3 ∧ Signed.hypTerm 1 (fun x => 1) 0 = 1 ∧ Signed.hypTerm 1 (fun x => 1) 1 = -16
+'Signed.interior_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.interior_pairing :
+  MvPolynomial.coeff (Signed.idx fun x => 1) (Signed.H ^ 2) = 24 ∧
+    MvPolynomial.coeff (Signed.idx fun x => 1) (64 * Signed.P) = 64
+'Signed.interior_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.first_interior : MvPolynomial.coeff (2 • Signed.idx fun x => 1) (Signed.Q 3) = -40
+'Signed.first_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.example_components :
+  Signed.grouped 8 Signed.exampleIndex 1 = Signed.blockValue 8 4 ∧
+    Signed.grouped 8 Signed.exampleIndex 2 =
+        4 * Signed.blockValue 8 1 * Signed.blockValue 8 3 + 3 * Signed.blockValue 8 2 ^ 2 ∧
+      Signed.grouped 8 Signed.exampleIndex 3 = 6 * Signed.blockValue 8 1 ^ 2 * Signed.blockValue 8 2 ∧
+        Signed.grouped 8 Signed.exampleIndex 4 = Signed.blockValue 8 1 ^ 4
+'Signed.example_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.example_groups :
+  Signed.grouped 8 Signed.exampleIndex 1 = -5040 ∧
+    Signed.grouped 8 Signed.exampleIndex 2 = 9408 ∧
+      Signed.grouped 8 Signed.exampleIndex 3 = -9216 ∧ Signed.grouped 8 Signed.exampleIndex 4 = 4096
+'Signed.example_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.example_truncation :
+  ∑ m ∈ {m ∈ Signed.families Signed.exampleIndex | Signed.weight m ≤ 2}, Signed.U 8 Subtype.val m = 4368
+'Signed.example_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.example_precision :
+  Signed.BinaryPrecision 4 2 (-752) 4368 ∧ -752 / 2 ^ 4 = -47 ∧ 4368 / 2 ^ 4 = 273 ∧ -47 % 4 = 1 ∧ 273 % 4 = 1
+'Signed.example_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.example_Q : MvPolynomial.coeff (Signed.twice ![1, 1, 1, 1, 4]) (Signed.Q 4) = -752
+'Signed.example_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.lower_nonintegral (m : ℕ) (μ : Fin 4 → ℕ) (z : ℤ) :
+  let a := -2 * ↑m - 1 / 2;
+  a / 2 ≠ ↑z ∧ 1 + a + ↑m ≠ ↑z ∧ ∀ (i : Fin 4), 1 + a + ↑(μ i) ≠ ↑z
+'Signed.lower_nonintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.half_rise_ne (t k : ℕ) : Signed.rise (Signed.b t) k ≠ 0
+'Signed.half_rise_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.step_ne (t k : ℕ) : Signed.stepTwo (2 * t) k ≠ 0
+'Signed.step_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Ct_ne (t : ℕ) (μ : Fin 4 → ℕ) : Signed.Ct t μ ≠ 0
+'Signed.Ct_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.series_bound (m : ℕ) (μ : Fin 4 → ℕ) (h : ∑ i, μ i = 4 * m) (L : ℕ) (hle : ∀ (i : Fin 4), L ≤ μ i) : L ≤ m
+'Signed.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.W_multinomial {n : ℕ} (v : Fin n → ℕ) : Signed.W v = ↑(Nat.multinomial Finset.univ fun i => 2 * v i)
+'Signed.W_multinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.U_single {ι κ : Type} [Fintype κ] [Fintype ι] {α : κ → ℕ} {B : ι → κ → ℕ} {m : ι → ℕ}
+  (hf : ∀ (j : κ), ∑ i, m i * B i j = α j) (hq : Signed.weight m = 1) (N : ℕ) : Signed.U N B m = Signed.L N α
+'Signed.U_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.binaryGroup_diagonalization (n : ℕ) :
+  Signed.binaryGroupMatrix n * Signed.walshMatrix n = Signed.walshMatrix n * Matrix.diagonal Signed.signedEigenvalue
+'Signed.binaryGroup_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.binaryGroup_det (n : ℕ) : (Signed.binaryGroupMatrix n).det = Signed.Q n
+'Signed.binaryGroup_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.labelled_valuation {n : ℕ} (a : Fin (n + 3) → ℕ) (h : Signed.weight a = 2 ^ (n + 1)) :
+  padicValRat 2 (Signed.answer a * ∏ i, ↑(2 * a i).factorial) = ↑(padicValNat 2 (2 ^ (n + 2)).factorial)
+'Signed.labelled_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.even_multiplicities_zero {ι A : Type} [Fintype ι] [AddCommMonoid A] (hA : ∀ (x : A), x + x = 0) (v : ι → A)
+  (a : ι → ℕ) : ∑ i, (2 * a i) • v i = 0
+'Signed.even_multiplicities_zero' depends on axioms: [propext, Quot.sound]
+Signed.binary_vectors_zero {ι κ : Type} [Fintype ι] (v : ι → κ → Fin 2) (a : ι → ℕ) : ∑ i, (2 * a i) • v i = 0
+'Signed.binary_vectors_zero' depends on axioms: [propext, Quot.sound]
+Signed.form_flip {A : Type} [CommRing A] {n : ℕ} (x : Fin (n + 3) → A) (j : Fin (n + 3)) :
+  Signed.form (Signed.flipVar x j) = Signed.form x
+'Signed.form_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_Q_three_step (s : ℕ) (μ : Fin 3 → ℕ) (h : ∑ i, μ i = 2 * s) :
+  MvPolynomial.coeff (2 • Finsupp.equivFunOnFinite.symm μ) (Signed.Q 2 ^ s) = Signed.factorialForm (2 * s) μ
+'Signed.coeff_Q_three_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coeff_B (t : ℕ) (μ : Fin 4 → ℕ) (hμ : ∑ i, μ i = 2 * t) :
+  MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm μ) (Signed.B t) = Signed.Ct t μ
+'Signed.coeff_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.B_homogeneous (t : ℕ) : MvPolynomial.IsHomogeneous (Signed.B t) (2 * t)
+'Signed.B_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.G_coeff {n : ℕ} (α : Fin (n + 1) → ℕ) :
+  MvPolynomial.coeff (Signed.twice α) (Signed.G (n + 1)) = ∑ m ∈ Signed.families α, Signed.U (2 ^ n) Subtype.val m
+'Signed.G_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.general_coeff {n : ℕ} (α : Fin (n + 1) → ℕ) (j : ℕ) (hs : j + Signed.weight α = 2 ^ n) :
+  MvPolynomial.coeff (Finsupp.cons (2 * j) (Signed.twice α)) (Signed.Q (n + 1)) =
+    ∑ m ∈ Signed.families α, Signed.U (2 ^ n) Subtype.val m
+'Signed.general_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.g_integral {n : ℕ} (α : Fin n → ℕ) : ∃ k, Signed.g α = ↑k
+'Signed.g_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.coordinate_estimate {ι κ : Type} [Fintype κ] [Fintype ι] {α : κ → ℕ} {B : ι → κ → ℕ} {m : ι → ℕ}
+  (hB : ∀ (i : ι), 0 < Signed.weight (B i)) (hf : ∀ (j : κ), ∑ i, m i * B i j = α j) :
+  Signed.digitWeight α ≤ ∑ i, (↑(m i) * Signed.digitWeight (B i) - ↑(padicValNat 2 (m i).factorial))
+'Signed.coordinate_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.U_bound {ι κ : Type} [Fintype κ] [Fintype ι] {a : ℕ} {α : κ → ℕ} {B : ι → κ → ℕ} {m : ι → ℕ}
+  (hB : ∀ (i : ι), 0 < Signed.weight (B i)) (hα : 0 < Signed.weight α) (h : Signed.weight α ≤ 2 ^ a)
+  (hf : ∀ (j : κ), ∑ i, m i * B i j = α j) :
+  Signed.V (2 ^ a) α + ↑(Signed.weight m) - 1 ≤ padicValRat 2 (Signed.U (2 ^ a) B m)
+'Signed.U_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.families_precision {κ : Type} [Fintype κ] {a : ℕ} {α : κ → ℕ} (h : Signed.weight α ≤ 2 ^ a) (p : ℕ) :
+  Signed.BinaryPrecision (Signed.V (2 ^ a) α) p (∑ m ∈ Signed.families α, Signed.U (2 ^ a) Subtype.val m)
+    (∑ m ∈ {m ∈ Signed.families α | Signed.weight m ≤ p}, Signed.U (2 ^ a) Subtype.val m)
+'Signed.families_precision' depends on axioms: [propext, Classical.choice, Quot.sound]

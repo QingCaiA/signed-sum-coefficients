@@ -1,0 +1,42 @@
+Toolchain: leanprover/lean4:v4.19.0
+Mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Project source modules: 32 plus Signed.lean
+lake build Signed: PASS
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+lake env lean Audit.lean: PASS (115 named statements)
+lake env lean --run Replay.lean
+Lean 4.19.0 | 33 modules | 825 declarations | 723 theorem entries
+PASS Signed | 0 declarations | axioms []
+PASS Signed.Basis | 65 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.BasisIdentity | 12 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Compress | 14 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Consequences | 23 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Defs | 9 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Details | 6 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Determinant | 26 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Double | 6 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Euler | 28 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Even | 9 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Example | 53 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Expansion | 46 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Family | 10 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Five | 77 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.General | 16 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Hyper | 29 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Labelled | 5 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Ladder | 45 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Legendre | 37 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Linear | 1 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Logarithm | 10 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.MainFour | 27 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Moments | 10 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Multiplicity | 23 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Original | 10 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Orthogonality | 30 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Parameters | 10 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Product | 24 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Sparse | 15 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Specialize | 11 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Valuation | 134 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS Signed.Weight | 4 declarations | axioms [Classical.choice, Quot.sound, propext]
+PASS kernel replay and transitive axiom audit

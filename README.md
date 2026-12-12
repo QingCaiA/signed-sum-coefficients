@@ -1,6 +1,6 @@
 # Coefficients of products of signed sums
 
-> **Formal verification in progress.** The original PDF and descriptions below are informal arguments. The general formulas are still awaiting kernel verification. See the [claim-by-claim ledger](CLAIMS.md). The numerical tests alone do not resolve the problem.
+> **Lean 4 kernel verification passed.** The [claim-by-claim ledger](CLAIMS.md) maps the 15 research items in the original note to their proofs. The [verification guide](FORMAL.md) gives the pinned environment and commands. Inspect the [statements and their axioms](verification/axioms.txt) or the [kernel replay](verification/run.txt).
 
 [Six-page proof (PDF)](proof.pdf) · [中文说明](README.zh-CN.md) · [Typesetting source](proof.typ) · [Exact calculator](coefficients.py) · [Independent checks](verify.py)
 
@@ -36,7 +36,11 @@ The proof starts with $y_i=x_i^2$, $H=2\sum y_i^2-(\sum y_i)^2$ and $P=\prod y_i
 | Arbitrary support | Finite sum over vector partitions, with an integer recurrence for computation | 4, 6 |
 | Further observation | A termwise bound on the powers of two dividing the vector-partition contributions | 5–6 |
 
-## Reproduce the checks
+## Reproduce the formal verification
+
+With Git, elan and Python 3.10 or later installed, run `python verify_lean.py --fetch` from the repository root. The proof imports are in [Signed.lean](Signed.lean). The checks include arbitrary powers in the four-variable identity, arbitrary dimension in the vector-partition formula and all positive precision parameters in the truncation bound.
+
+## Reproduce the numerical checks
 
 Use Python 3.10 or later. Only the standard library is needed. Run these commands from the repository root.
 

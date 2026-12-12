@@ -1,6 +1,6 @@
 # 怎样从所有正负号组合的乘积中算出一个系数
 
-> **形式化验证进行中。** 下文和原版论文保留了当时的手写推导。一般公式尚待内核验证，暂不能认定原题已解决。请以[逐项验证清单](CLAIMS.md)为准。
+> **Lean 4 内核检查已通过。** 原论文和中英文说明中的 15 项数学主张均有[逐项验证清单](CLAIMS.md)。可以直接查看[形式化源码](Signed.lean)、[115 条定理的陈述与公理依赖](verification/axioms.txt)和[内核重检记录](verification/run.txt)。
 
 [六页英文证明](proof.pdf) · [原题](https://mathoverflow.net/questions/413703/a-generalization-of-the-difference-of-squares-identity) · [计算程序](coefficients.py) · [独立验算](verify.py) · [English](README.md)
 
@@ -44,7 +44,21 @@ $$
 
 相加得到 **−752**。第 6 页列出了各组的权重来源和计数。
 
-## 复现
+## 复现形式化证明
+
+准备好 Git、Lean 工具链管理器 elan 和 Python 3.10 或更高版本，在仓库根目录运行以下命令。
+
+```sh
+python verify_lean.py --fetch
+```
+
+项目锁定 Lean 4.19.0 和 Mathlib 的具体提交。脚本构建全部证明，输出重点定理的陈述与公理依赖，再把项目声明逐一交给新的内核环境重检。允许的公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。详细步骤见[复现说明](FORMAL.md)。
+
+原题固定最后一个符号为正。[原式对应证明](Signed/Original.lean)将它与内部固定首项为正的形式联系起来。[四变量公式](Signed/MainFour.lean)允许任意正整数次幂。[五变量卷积](Signed/Five.lean)覆盖十种配对。[任意维公式和精度定理](Signed/Consequences.lean)允许任意选取被消去的变量和任意正整数精度。
+
+勒让德正交性用有理系数多项式的原函数在两个端点的值之差定义积分，并证明了分部积分。核心展开另有纯代数证明。
+
+## 复现数值验算
 
 使用 Python 3.10 或更高版本，在仓库目录运行以下命令，无需安装第三方包。计算程序的输入是各变量实际指数的**一半**。
 
@@ -60,4 +74,4 @@ python verify.py
 
 原题已经猜出了四个正指数时的公式。原提问者还给出了[低维多项式](https://mathoverflow.net/q/337088)和[相关超几何变换](https://mathoverflow.net/q/440406)。这份笔记从乘积出发证明系数等式。[已有的 Lean 证明](https://github.com/lefttosolve2/open-math-agents/blob/5784a635549f5c68f42e6ec827a77b36dc16ff9b/proofs/mo-413703.lean)处理了三、四变量时的对称性和偶性。完整系数的非零性及其 2 进赋值也可从 [Wang 与 Zhang 的群行列式研究](https://arxiv.org/abs/2605.05117)推出。
 
-这份研究笔记由 OpenAI Codex 协助完成，于 2026 年 12 月 12 日整理。尚未经同行评审，未确认全球首证。有限范围的程序验算用于发现错误，一般结论以文中的数学证明为依据。
+这份研究笔记由 OpenAI Codex 协助完成，于 2026 年 12 月 12 日整理。形式化检查针对数学陈述和证明。研究尚未经同行评审，未确认全球首证。Python 程序仅用于数值复核，未做软件正确性验证。
